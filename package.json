@@ -1,0 +1,30 @@
+{
+  "name": "popclip-ai-translate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Instant OpenRouter-powered translation for PopClip",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node test.mjs",
+    "test:popclip": "/Applications/PopClip.app/Contents/MacOS/PopClip run AITranslate.popclipext/Config.ts test",
+    "build": "./build.sh"
+  },
+  "devDependencies": {
+    "@popclip/types": "^1.5973.1",
+    "axios": "^1.12.2",
+    "sucrase": "^3.35.0",
+    "typescript": "^5.9.3"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/techjuicelab/popclip-ai-translate.git"
+  },
+  "keywords": [
+    "popclip",
+    "translation",
+    "openrouter",
+    "llm",
+    "macos"
+  ]
+}
