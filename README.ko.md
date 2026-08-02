@@ -1,4 +1,8 @@
-# AI Translate — PopClip extension
+<p align="center">
+  <img src="https://raw.githubusercontent.com/techjuicelab/popclip-ai-translate/main/assets/icon.png" width="128" alt="AI 번역">
+</p>
+
+<h1 align="center">AI Translate — PopClip extension</h1>
 
 Instant Translate와 같은 사용감(선택 → 클릭 → 그 자리에 말풍선으로 번역)에,
 번역 엔진만 **OpenRouter의 아무 LLM**으로 바꾼 확장입니다.
@@ -37,7 +41,7 @@ PopClip이 "Unsigned Extension" 경고를 띄웁니다. 서명되지 않은 확�
 
 ## 쓰는 법
 
-텍스트를 선택하면 PopClip 바에 말풍선 아이콘이 뜹니다. 클릭하면 번역됩니다.
+텍스트를 선택하면 PopClip 바에 **A가** 아이콘이 뜹니다. 클릭하면 번역됩니다.
 
 | 클릭 | 동작 |
 | --- | --- |
@@ -108,8 +112,7 @@ macOS **단축어**로 작은 창을 띄울 수 있습니다. 단축어 앱에�
 ## 속도
 
 **한 번의 요청으로 전체를 번역합니다.** 문단을 쪼개 병렬로 보내는 방식도
-써 봤지만 되돌렸습니다 — 입력이 600자로 제한된 상황에서 벌어주는 시간은
-1~2초뿐인데, 문맥이 끊겨 용어와 문장 흐름이 어긋나고 동시 요청이 레이트
+써 봤지만 되돌렸습니다 — 벌어주는 시간은 1~2초뿐인데, 문맥이 끊겨 용어와 문장 흐름이 어긋나고 동시 요청이 레이트
 리밋을 유발했습니다.
 
 속도의 실제 원인은 다른 데 있었습니다.

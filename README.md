@@ -1,4 +1,8 @@
-# AI Translate — a PopClip extension
+<p align="center">
+  <img src="https://raw.githubusercontent.com/techjuicelab/popclip-ai-translate/main/assets/icon.png" width="128" alt="AI Translate">
+</p>
+
+<h1 align="center">AI Translate — a PopClip extension</h1>
 
 Select text anywhere on macOS, click once, read the translation in place —
 the same feel as [Instant Translate](https://www.popclip.app/extensions/x/08hhdb),

@@ -63,6 +63,13 @@ snippet = "\n".join(
 )
 snippet += "\n"
 
+# A snippet is one text file and cannot carry icon.png, so the mark it draws
+# — the letters A and 가 — becomes a text icon instead.
+snippet = snippet.replace("// icon: icon.png", '// icon: "A가"')
+snippet = snippet.replace('icon: "icon.png",', 'icon: "A가",')
+if "icon.png" in snippet:
+    raise SystemExit("snippet still references a file icon")
+
 with open("dist/AITranslate.popcliptxt", "w") as f:
     f.write(snippet)
 

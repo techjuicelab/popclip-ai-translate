@@ -2,7 +2,7 @@
 // name: { en: "AI Translate", ko: "AI 번역", ja: "AI 翻訳" }
 // identifier: com.techjuice.popclip.ai-translate-openrouter
 // description: { en: "Translate the selection with any LLM on OpenRouter and show the result instantly in PopClip. Bring your own API key.", ko: "선택한 텍스트를 OpenRouter의 원하는 LLM으로 번역해 PopClip 안에서 바로 보여줍니다. 각자 자기 API 키를 넣어 쓰세요.", ja: "選択したテキストを OpenRouter の好きな LLM で翻訳し、PopClip 内にすぐ表示します。API キーは各自のものを使います。" }
-// icon: symbol:character.bubble
+// icon: icon.png
 // popclipVersion: 5992
 // macosVersion: "12.0"
 // entitlements: [network]
@@ -879,7 +879,7 @@ const showRecent: ActionFunction<Options> = (_input, options) => {
 export const actions: Action<Options>[] = [
   {
     title: { en: "Translate", ko: "번역", ja: "翻訳" },
-    icon: "symbol:character.bubble",
+    icon: "icon.png",
     requirements: ["text"],
     code: translate(null),
   },
