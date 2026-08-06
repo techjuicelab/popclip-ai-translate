@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Template. install.sh replaces __CHECK_UPDATE_SH__ and __LOG_FILE__
+	     with absolute paths, then installs it to ~/Library/LaunchAgents. -->
+	<key>Label</key>
+	<string>com.techjuice.popclip-ai-translate.updater</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/bash</string>
+		<string>__CHECK_UPDATE_SH__</string>
+	</array>
+	<!-- Once a day. If the Mac is asleep at 10:30, launchd runs the missed
+	     job after wake-up. -->
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Hour</key>
+		<integer>10</integer>
+		<key>Minute</key>
+		<integer>30</integer>
+	</dict>
+	<key>RunAtLoad</key>
+	<false/>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>StandardOutPath</key>
+	<string>__LOG_FILE__</string>
+	<key>StandardErrorPath</key>
+	<string>__LOG_FILE__</string>
+</dict>
+</plist>

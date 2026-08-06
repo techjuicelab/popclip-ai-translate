@@ -84,3 +84,4 @@ echo
 ls -lh "$OUT"
 echo
 echo "Install locally:  open dist/AITranslate.popclipextz"
+# Release: gh release create v<version> dist/*.popclipextz dist/*.popcliptxt — the tag IS the deployment; the updater compares release tags.

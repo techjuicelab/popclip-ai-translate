@@ -18,6 +18,10 @@ types/
   popclip-2026.7.d.ts   @popclip/types가 아직 안 따라온 최신 키 보강
 test.mjs                axios·popclip을 모킹한 행동 테스트
 build.sh                검증 + dist/ 생성
+install.sh              설치 + 자동 업데이트 등록 (새 Mac에서 한 번 실행)
+updater/
+  check-update.sh       매일 1회: 새 릴리스 감지 → 알림 + PopClip 설치 창
+  com.techjuice.popclip-ai-translate.updater.plist   LaunchAgent 템플릿
 dist/
   AITranslate.popclipextz   ← 남에게 줄 파일 (더블클릭 설치)
   AITranslate.popcliptxt    ← 스니펫 버전 (텍스트 파일 하나)
@@ -38,6 +42,41 @@ PopClip이 "Unsigned Extension" 경고를 띄웁니다. 서명되지 않은 확�
 설치 후 PopClip 환경설정 → **AI 번역** → **OpenRouter API 키**에
 [openrouter.ai/keys](https://openrouter.ai/keys) 에서 만든 키를 붙여넣으세요.
 키는 macOS 키체인에 저장되고 openrouter.ai 외의 어디로도 나가지 않습니다.
+
+### 자동 업데이트
+
+`install.sh`는 설치와 함께 **하루 1회 업데이트 확인**까지 등록합니다.
+
+```bash
+git clone https://github.com/techjuicelab/popclip-ai-translate.git
+cd popclip-ai-translate && ./install.sh
+```
+
+최신 릴리스를 받아 PopClip 설치 창을 열어 주고, LaunchAgent를 등록해 매일
+한 번 GitHub 릴리스를 확인합니다. 새 버전이 나오면 패키지를 내려받아 알림을
+띄우고 PopClip 설치 창을 엽니다 — **Install** 클릭 한 번이면 업데이트 끝.
+PopClip은 확인 없이 확장을 설치하지 않으므로, 이 "반자동"이 가능한 최대치입니다.
+
+알아둘 것:
+
+- 설치 창에서 **취소하면 다음 릴리스가 나올 때까지 다시 묻지 않습니다.**
+- PopClip이나 이 확장이 설치되어 있지 않으면 매일 확인은 아무 일도 하지
+  않고, 네트워크가 안 될 때도 조용히 넘어갑니다.
+- 전부 사용자 계정 안에서만 동작합니다(관리자 권한 불필요): 확인 스크립트는
+  `~/Library/Application Support/TechJuice/popclip-ai-translate/`,
+  LaunchAgent는 `~/Library/LaunchAgents/com.techjuice.popclip-ai-translate.updater.plist`,
+  로그는 `~/Library/Logs/TechJuice/`.
+- `./install.sh`를 다시 실행하면 전부 갱신됩니다(확장도 최신으로).
+- 업데이터 제거:
+
+  ```bash
+  launchctl bootout "gui/$(id -u)" ~/Library/LaunchAgents/com.techjuice.popclip-ai-translate.updater.plist
+  rm ~/Library/LaunchAgents/com.techjuice.popclip-ai-translate.updater.plist
+  rm -rf ~/Library/Application\ Support/TechJuice/popclip-ai-translate
+  rm -f  ~/Library/Application\ Support/TechJuice/popclip-ai-translate.state
+  rm -rf ~/Library/Caches/TechJuice/popclip-ai-translate
+  rm -f  ~/Library/Logs/TechJuice/popclip-ai-translate-updater.log
+  ```
 
 ## 쓰는 법
 

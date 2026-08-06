@@ -40,6 +40,44 @@ To build it yourself:
 npm install && ./build.sh && open dist/AITranslate.popclipextz
 ```
 
+### Automatic updates
+
+`install.sh` installs the extension *and* a daily update check:
+
+```bash
+git clone https://github.com/techjuicelab/popclip-ai-translate.git
+cd popclip-ai-translate && ./install.sh
+```
+
+It downloads the latest release, opens PopClip's install window, and
+registers a LaunchAgent that asks GitHub once a day whether a newer release
+exists. When one does, it downloads the package, shows a notification, and
+opens PopClip's install window — updating is one click on **Install**.
+PopClip never installs an extension without asking, so semi-automatic is as
+automatic as this can get.
+
+Worth knowing:
+
+- If you cancel the install window, you will not be reminded again until the
+  *next* release.
+- The daily check does nothing at all when PopClip or the extension is not
+  installed, and stays silent on network failures.
+- Everything is per-user, no admin rights: the check script lives in
+  `~/Library/Application Support/TechJuice/popclip-ai-translate/`, the agent
+  is `~/Library/LaunchAgents/com.techjuice.popclip-ai-translate.updater.plist`,
+  logs go to `~/Library/Logs/TechJuice/`.
+- Re-running `./install.sh` refreshes all of it (and updates the extension).
+- To remove the updater:
+
+  ```bash
+  launchctl bootout "gui/$(id -u)" ~/Library/LaunchAgents/com.techjuice.popclip-ai-translate.updater.plist
+  rm ~/Library/LaunchAgents/com.techjuice.popclip-ai-translate.updater.plist
+  rm -rf ~/Library/Application\ Support/TechJuice/popclip-ai-translate
+  rm -f  ~/Library/Application\ Support/TechJuice/popclip-ai-translate.state
+  rm -rf ~/Library/Caches/TechJuice/popclip-ai-translate
+  rm -f  ~/Library/Logs/TechJuice/popclip-ai-translate-updater.log
+  ```
+
 ## Use
 
 | Click | What happens |
