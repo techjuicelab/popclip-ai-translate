@@ -112,7 +112,7 @@ function httpError(status, message) {
 
 const BASE = {
   apikey: "sk-or-v1-test",
-  model: "google/gemini-2.5-flash-lite",
+  model: "qwen/qwen3.7-flash",
   targetlang: "Korean",
   secondlang: "English",
   tone: "natural",
@@ -191,7 +191,7 @@ const shown = (r) => (r.calls.showText[0] ? r.calls.showText[0][0] : "");
       config.headers["X-OpenRouter-Title"] === "AI Translate for PopClip",
       JSON.stringify(config.headers));
     check("sends the chosen model",
-      body.model === "google/gemini-2.5-flash-lite", body.model);
+      body.model === "qwen/qwen3.7-flash", body.model);
     check("pins temperature low for translation", body.temperature === 0.2,
       String(body.temperature));
     check("system prompt names both directions",
@@ -218,7 +218,16 @@ const shown = (r) => (r.calls.showText[0] ? r.calls.showText[0][0] : "");
   {
     const r = await run({ input: "hi", options: { ...BASE, model: "  " }, reply: ok("안녕") });
     check("blank model falls back to the default",
-      r.calls.request.body.model === "google/gemini-2.5-flash-lite",
+      r.calls.request.body.model === "qwen/qwen3.7-flash",
+      r.calls.request.body.model);
+  }
+
+  // Changing recommendations never rewrites a saved or custom model selection.
+  for (const model of ["google/gemini-2.5-flash-lite", "qwen/qwen3.7-flash", "custom/private-model"]) {
+    const selected = { ...BASE, model };
+    const r = await run({ input: "hello", options: selected, reply: ok("안녕") });
+    check(`saved model ${model} is preserved`,
+      r.calls.request.body.model === model && selected.model === model,
       r.calls.request.body.model);
   }
 
@@ -240,7 +249,7 @@ const shown = (r) => (r.calls.showText[0] ? r.calls.showText[0][0] : "");
       input: "hello", options: BASE, language: "한국어", reply: ok("안녕하세요"),
     });
     check("submenu honours the other settings",
-      r.calls.request.body.model === "google/gemini-2.5-flash-lite" &&
+      r.calls.request.body.model === "qwen/qwen3.7-flash" &&
       r.calls.request.body.messages[0].content.includes("into Korean"),
       r.calls.request.body.model);
   }
@@ -519,7 +528,7 @@ const shown = (r) => (r.calls.showText[0] ? r.calls.showText[0][0] : "");
   }
   for (const [changed, name] of [
     [{ targetlang: "Japanese" }, "target language"],
-    [{ model: "qwen/qwen3.7-flash" }, "model"],
+    [{ model: "google/gemini-3.1-flash-lite" }, "model"],
     [{ tone: "formal" }, "tone"],
     [{ glossary: "keep names" }, "glossary"],
   ]) {

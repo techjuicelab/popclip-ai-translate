@@ -141,11 +141,10 @@ sending a whole document by accident.
 
 | Model | USD per 1M in / out | Note |
 | --- | --- | --- |
-| `google/gemini-2.5-flash-lite` | $0.10 / $0.40 | **Default.** Well balanced, follows instructions |
-| `qwen/qwen3.7-flash` | $0.03 / $0.13 | Cheapest; strong on CJK |
-| `deepseek/deepseek-v4-flash` | $0.14 / $0.28 | Well regarded for translation |
+| `qwen/qwen3.7-flash` | $0.03 / $0.13 | **Default.** Short multilingual translation; input below 32K tokens |
+| `deepseek/deepseek-v4-flash` | $0.091 / $0.182 | Well regarded for translation |
 | `openai/gpt-5-nano` | $0.05 / $0.40 | Cheap |
-| `z-ai/glm-4.7-flash` | $0.06 / $0.40 | Cheap |
+| `z-ai/glm-4.7-flash` | $0.0605 / $0.40 | Cheap |
 | `google/gemini-3.1-flash-lite` | $0.25 / $1.50 | For longer, context-heavy text |
 | `openai/gpt-5-mini` | $0.25 / $2.00 | Higher quality |
 | `anthropic/claude-haiku-4.5` | $1.00 / $5.00 | Best for prose |
@@ -154,8 +153,14 @@ Or choose "Other…" and type any id from
 [openrouter.ai/models](https://openrouter.ai/models).
 
 A sentence costs roughly 400 input and 60 output tokens including the system
-prompt — about **$0.00006, or 15,000 translations per dollar** on the default
-model. Prices checked 2026-08-02.
+prompt — about **$0.00002, or 50,000 translations per dollar** on the default
+model, before retries, extra reasoning or routing-specific charges. Prices checked
+2026-10-18 against the [OpenRouter catalog](https://openrouter.ai/api/v1/models).
+Qwen3.7 rates increase at 32K and 256K input tokens.
+
+Gemini 2.5 Flash Lite is no longer a new-install recommendation because its
+OpenRouter catalog expiration date is 2026-10-20. Existing saved and custom model
+choices are kept; changing the default does not migrate them automatically.
 
 ## Translation quality
 

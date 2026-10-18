@@ -12,7 +12,7 @@
 import axios from "axios";
 
 const ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
-const DEFAULT_MODEL = "google/gemini-2.5-flash-lite";
+const DEFAULT_MODEL = "qwen/qwen3.7-flash";
 const REQUEST_TIMEOUT_MS = 90_000;
 
 /**
@@ -53,13 +53,12 @@ const LANGUAGES = [
   { value: "Arabic", label: "العربية · Arabic" },
 ] as const;
 
-/** Prices are USD per 1M input / output tokens, checked 2026-08-02. */
+/** Prices are USD per 1M input / output tokens, checked 2026-10-18. Qwen rates apply below 32K input tokens. */
 const MODELS = [
-  { id: DEFAULT_MODEL, label: "Gemini 2.5 Flash Lite  ($0.10 / $0.40)" },
-  { id: "qwen/qwen3.7-flash", label: "Qwen3.7 Flash  ($0.03 / $0.13)" },
-  { id: "deepseek/deepseek-v4-flash", label: "DeepSeek V4 Flash  ($0.14 / $0.28)" },
+  { id: DEFAULT_MODEL, label: "Qwen3.7 Flash  ($0.03 / $0.13)" },
+  { id: "deepseek/deepseek-v4-flash", label: "DeepSeek V4 Flash  ($0.091 / $0.182)" },
   { id: "openai/gpt-5-nano", label: "GPT-5 nano  ($0.05 / $0.40)" },
-  { id: "z-ai/glm-4.7-flash", label: "GLM 4.7 Flash  ($0.06 / $0.40)" },
+  { id: "z-ai/glm-4.7-flash", label: "GLM 4.7 Flash  ($0.0605 / $0.40)" },
   { id: "google/gemini-3.1-flash-lite", label: "Gemini 3.1 Flash Lite  ($0.25 / $1.50)" },
   { id: "openai/gpt-5-mini", label: "GPT-5 mini  ($0.25 / $2.00)" },
   { id: "anthropic/claude-haiku-4.5", label: "Claude Haiku 4.5  ($1.00 / $5.00)" },
