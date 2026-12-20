@@ -191,8 +191,9 @@ What actually made it fast was **turning reasoning off**
 translation from 110.9s to 8.2s. Models that require reasoning reject the
 parameter with a 400, and the extension retries with reasoning enabled.
 
-Rate limits and 5xx responses are retried up to three times with exponential
-backoff, honouring `Retry-After`. Permanent failures are reported immediately.
+Rate limits and 5xx responses are tried up to three times in total (two
+retries) with exponential backoff, honouring `Retry-After` up to 6 seconds.
+Permanent failures are reported immediately.
 
 ## Development
 
